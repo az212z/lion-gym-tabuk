@@ -123,7 +123,7 @@ const planCards = () =>
     )
     .join("");
 const home = () =>
-  `<section class="hero"><div class="content"><div class="location">تبوك · حي العليا</div><h1>القوة تبدأ<span>من هنا.</span></h1><p>حديد ولياقة ولياقة وظيفية وفنون قتالية. اختر اشتراكك، نظم تمارينك، وتابع تقدمك مع تجربة نادي الأسد الرقمية.</p><div class="actions"><a class="btn" href="#plans">استعرض الاشتراكات</a><a class="btn secondary" href="#dashboard">استكشف بوابة المشترك</a></div></div><span class="image-note">صورة توضيحية لصالة رياضية</span></section><div class="strip"><span>حديد وكمال أجسام</span><span>حصص لياقة</span><span>الفنون القتالية</span><span>عضوية رقمية</span></div><section class="wrap"><div class="heading"><div><h2>كل تمرين له هدف</h2><p>تعرف على برامج النادي، واختر ما يناسبك.</p></div><a class="btn secondary" href="#library">مكتبة التمارين</a></div><div class="grid"><article class="card photo"><img src="assets/strength.jpg" alt="تدريب الأوزان"><div class="inner"><h3>الحديد وبناء العضلات</h3><p>برامج مقاومة وتمارين مقسمة حسب المجموعة العضلية.</p><a class="video-link" href="#training">استعرض جدول التدريب</a></div></article><article class="card photo"><img src="assets/cardio.jpg" alt="أجهزة اللياقة"><div class="inner"><h3>اللياقة البدنية</h3><p>تمارين التحمل واللياقة وتسجيل النشاط.</p><a class="video-link" href="#classes">الحصص الجماعية</a></div></article><article class="card photo"><img src="assets/tabuk-club.jpg" alt="صورة منشورة لصالة نادي الأسد بتبوك"><div class="inner"><h3>الفنون القتالية</h3><p>استفسر من النادي عن برامج الفنون القتالية المتاحة.</p><a class="video-link" href="#plans">استكشف الباقات</a></div></article></div><p class="muted">صور الحديد واللياقة توضيحية، وصورة الصالة منشورة في دليل النادي.</p></section><section class="wrap"><div class="heading"><div><h2>اشتراكك على طريقتك</h2><p>باقات وأسعار افتراضية لتجربة النظام.</p></div></div><div class="grid">${plans
+  `<section class="hero"><div class="content"><div class="location">تبوك · حي العليا</div><span class="tag">تصور مستقل للنادي</span><h1>القوة تبدأ<span>من هنا.</span></h1><p>تمارين حديد ولياقة وفنون قتالية. اختر اشتراكك، نظم تمارينك، وتابع تقدمك مع تجربة نادي الأسد الرقمية.</p><div class="actions"><a class="btn" href="#plans">استعرض الاشتراكات</a><a class="btn secondary" href="#dashboard">استكشف بوابة المشترك</a></div></div><span class="image-note">صورة توضيحية لصالة رياضية</span></section><div class="strip"><span>حديد وكمال أجسام</span><span>حصص لياقة</span><span>الفنون القتالية</span><span>عضوية رقمية</span></div><section class="wrap"><div class="heading"><div><h2>كل تمرين له هدف</h2><p>تعرف على برامج النادي، واختر ما يناسبك.</p></div><a class="btn secondary" href="#library">مكتبة التمارين</a></div><div class="grid"><article class="card photo"><img src="assets/strength.jpg" alt="تدريب الأوزان"><div class="inner"><h3>الحديد وبناء العضلات</h3><p>برامج مقاومة وتمارين مقسمة حسب المجموعة العضلية.</p><a class="video-link" href="#training">استعرض جدول التدريب</a></div></article><article class="card photo"><img src="assets/cardio.jpg" alt="أجهزة اللياقة"><div class="inner"><h3>اللياقة البدنية</h3><p>تمارين التحمل واللياقة وتسجيل النشاط.</p><a class="video-link" href="#classes">الحصص الجماعية</a></div></article><article class="card photo"><img src="assets/tabuk-club.jpg" alt="صورة منشورة لصالة نادي الأسد بتبوك"><div class="inner"><h3>الفنون القتالية</h3><p>استفسر من النادي عن برامج الفنون القتالية المتاحة.</p><a class="video-link" href="#plans">استكشف الباقات</a></div></article></div><p class="muted">صور الحديد واللياقة توضيحية، وصورة الصالة منشورة في دليل النادي.</p></section><section class="wrap"><div class="heading"><div><h2>اشتراكك على طريقتك</h2><p>باقات وأسعار افتراضية لتجربة النظام.</p></div></div><div class="grid">${plans
     .slice(0, 3)
     .map(
       (p, i) =>
@@ -177,6 +177,13 @@ function training() {
     "الجمعة",
     "السبت",
   ];
+  const recommendedSets = state.level === "متوسط" ? 3 : 2;
+  const recommendedReps =
+    state.goal === "تحسين التحمل"
+      ? 15
+      : state.goal === "بناء العضلات"
+        ? 10
+        : 12;
   const schedule = Array.from(
     { length: Number(state.days) },
     (_, i) => days[Math.floor((i * 7) / state.days)],
@@ -184,7 +191,7 @@ function training() {
   return shell(
     "جدول تماريني",
     "سجل المجموعات والأوزان بعد إتمام التمرين.",
-    `<div class="card"><h3>الأسبوع المقترح</h3><div class="tabs">${days.map((d) => `<span class="tag">${d} · ${schedule.includes(d) ? "تدريب" : "راحة"}</span>`).join("")}</div><p>ابدأ بإحماء مناسب واختر أوزانًا تستطيع التحكم بها. عدّل الخطة مع مدربك.</p></div><div class="spacer"></div><div class="grid two">${exercises.map((e, i) => `<form class="card workout" data-index="${i}"><span class="tag">${e.part}</span><h3>${e.name}</h3><p>${e.sets} مجموعات × ${e.reps} · ${e.tip}</p><div class="fields">${field("المجموعات المنجزة", "sets", "number", 'min="1" max="20" value="3"')}${field("الوزن بالكيلو (صفر لوزن الجسم)", "kg", "number", 'min="0" max="500" step="0.5" value="0"')}</div><button class="primary">سجل التمرين</button><a class="video-link" href="${e.url}" target="_blank" rel="noopener">شاهد شرح التمرين ↗</a></form>`).join("")}</div><div class="spacer"></div><div class="card"><h3>سجل التمارين</h3>${
+    `<div class="card"><h3>الأسبوع المقترح</h3><p>${esc(state.goal)} · ${esc(state.level)} · ${state.days} أيام</p><div class="tabs">${days.map((d) => `<span class="tag">${d} · ${schedule.includes(d) ? "تدريب" : "راحة"}</span>`).join("")}</div><p>ابدأ بإحماء مناسب واختر أوزانًا تستطيع التحكم بها. عدّل الخطة مع مدربك.</p></div><div class="spacer"></div><div class="grid two">${exercises.map((e, i) => `<form class="card workout" data-index="${i}"><span class="tag">${e.part}</span><h3>${e.name}</h3><p>${recommendedSets} مجموعات × ${typeof e.reps === "number" ? recommendedReps : e.reps} · ${e.tip}</p><div class="fields">${field("المجموعات المنجزة", "sets", "number", `min="1" max="20" value="${recommendedSets}"`)}${field("الوزن بالكيلو (صفر لوزن الجسم)", "kg", "number", 'min="0" max="500" step="0.5" value="0"')}</div><button class="primary">سجل التمرين</button><a class="video-link" href="${e.url}" target="_blank" rel="noopener">شاهد شرح التمرين ↗</a></form>`).join("")}</div><div class="spacer"></div><div class="card"><h3>سجل التمارين</h3>${
       state.workouts
         .map(
           (w) =>
@@ -304,7 +311,7 @@ function admin() {
   );
 }
 function contact() {
-  return `<section class="wrap"><div class="heading"><h2>زورونا في تبوك</h2></div><div class="grid two"><div class="card"><h3>نادي الأسد الرياضي</h3><p>حي العليا، 4219 · تبوك</p><p>هاتف منشور في أدلة الأعمال <bdi>056 877 9554</bdi></p><a class="btn" href="tel:+966568779554">اتصال</a><a class="btn secondary" href="https://www.google.com/maps/place/?q=place_id:ChIJX6u48OGtqRURQu5g5sMsSYU" target="_blank" rel="noopener">فتح Google Maps</a><a class="btn secondary" href="#contact">التواصل مع النادي</a><p class="muted">تأكد من ساعات العمل والأسعار مباشرة من النادي قبل الزيارة.</p></div><div class="card"><img style="width:100%;max-height:350px;object-fit:contain" src="assets/tabuk-logo.jpg" alt="واجهة النادي"></div></div></section>`;
+  return `<section class="wrap"><div class="heading"><h2>زورونا في تبوك</h2></div><div class="grid two"><div class="card"><h3>نادي الأسد الرياضي</h3><p>حي العليا، 4219 · تبوك</p><p>هاتف منشور في أدلة الأعمال <bdi>056 877 9554</bdi></p><a class="btn" href="tel:+966568779554">اتصال</a><a class="btn secondary" href="https://www.google.com/maps/place/?q=place_id:ChIJX6u48OGtqRURQu5g5sMsSYU" target="_blank" rel="noopener">فتح Google Maps</a><p class="muted">تأكد من ساعات العمل والأسعار مباشرة من النادي قبل الزيارة.</p></div><div class="card"><img style="width:100%;max-height:350px;object-fit:contain" src="assets/tabuk-logo.jpg" alt="واجهة النادي"></div></div></section>`;
 }
 const pages = {
   home,

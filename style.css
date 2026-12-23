@@ -636,3 +636,10 @@ iframe {
     font-size: 3.15rem;
   }
 }
+.hero .content > .tag {
+  display: table;
+  margin: 0 0 16px;
+  color: #eee;
+  background: #232323;
+  border: 1px solid #555;
+}
